@@ -1,0 +1,25 @@
+<h2>Weather Forecast Information</h2>
+<br>
+
+<p *ngIf="!forecasts"><em>Loading...</em></p>
+
+<table border="1" *ngIf="forecasts">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Temp. (C)</th>
+      <th>Temp. (F)</th>
+      <th>Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let forecast of forecasts">
+      <td>{{ forecast.date | date:'YYYY-MM-dd HH:mm' }}</td>
+      <td>{{ forecast.temperatureC }}</td>
+      <td>{{ forecast.temperatureF }}</td>
+      <td>{{ forecast.summary }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<br>
